@@ -73,7 +73,8 @@ anchor deploy
 ### 方案 2：普通项目方（推荐，零代码一键部署）
 无需写代码、不用配置开发环境，打开官网可视化面板，选择本仓库对应合约模板，填参数直接上链部署：
 
-👉🏻直达发币页面：https://sol.gtokentool.com/zh-CN/Token/createToken
+👉🏻直达Solana发币页面：https://sol.gtokentool.com/zh-CN/Token/createToken
+👉🏻直达EVM多链发币页面：https://www.gtokentool.com/tokenfactory
 
 ## 📢 官方社群与渠道
 - 官网入口：https://gtokentool.com
