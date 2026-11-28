@@ -1,0 +1,24 @@
+# dependencies
+node_modules/
+
+# build output
+artifacts/
+cache/
+out/
+build/
+bin/
+abi/
+
+# env and secrets
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+
+# editor and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
