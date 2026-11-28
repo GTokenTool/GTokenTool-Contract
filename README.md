@@ -1,91 +1,82 @@
-# GTokenTool 多机制代币智能合约开源仓库
-配套一站式发币工具官网：https://gtokentool.com
+# GTokenTool 代币合约源码（Solidity / EVM）
 
-## 🎯 仓库核心用途
-本仓库开源释放 **GTokenTool 平台全系列 Solana 代币底层合约源码**，覆盖市面主流代币经济模型，所有源码均为平台线上工具正在使用的原生合约。
-无需自己编写、审计、编译合约，搭配 GTokenTool 可视化后台，1分钟完成代币部署、参数配置、市值运营全流程。
+GTokenTool 发币工具使用的 EVM 代币合约模板，覆盖主流代币经济模型。全部为 Solidity 源码，可部署到 BNB Chain、Ethereum、Base 等 EVM 兼容链。
 
-## 📁 仓库合约源码清单（平台原生在用）
-<table data-view="cards">
-<tbody>
-<tr>
-<td><strong>314.sol</strong></td>
-<td>314分层税务代币合约，自定义买卖税率、营销/分红资金分配逻辑</td>
-</tr>
-<tr>
-<td><strong>LP分红.sol</strong></td>
-<td>LP流动性分红合约，自动按LP持仓比例分发交易税收收益</td>
-</tr>
-<tr>
-<td><strong>NFT.sol</strong></td>
-<td>标准SPL-NFT铸造、发行、权限管理基础合约</td>
-</tr>
-<tr>
-<td><strong>NFT分红.sol</strong></td>
-<td>NFT持币分红合约，持有指定NFT即可瓜分代币交易税费</td>
-</tr>
-<tr>
-<td><strong>复利代币.sol</strong></td>
-<td>自动复利生息代币，持仓代币持续复利滚存收益</td>
-</tr>
-<tr>
-<td><strong>持币分红.sol</strong></td>
-<td>通用持币分红合约，所有代币持有者按持仓占比瓜分交易税收</td>
-</tr>
-<tr>
-<td><strong>标准代币.sol</strong></td>
-<td>纯净无税标准SPL代币，极简基础发币底层逻辑</td>
-</tr>
-<tr>
-<td><strong>营销回流模式.sol</strong></td>
-<td>营销回流代币合约，交易税收自动回流营销钱包/流动性池</td>
-</tr>
-</tbody>
-</table>
+> 本仓库**不包含 Solana 合约**。Solana 代币请用平台工具直接创建（见「平台入口」）。Solana 合约是 Rust 程序，与本仓库的 Solidity 源码不通用。
 
-## ⚡ 为什么选择 GTokenTool 配套工具？
-源码仅为底层合约，手动部署、调试、运维门槛极高，平台可视化工具一站式解决全部痛点：
-### 1. 多链全生态发币工具
-支持 Solana / BSC / TON / Sui / Tron 五大公链，一套工具覆盖多链发币需求
-### 2. 代币全生命周期管理
-一键发币、代币克隆、合约安全审计、代币快照、权限管理、批量销毁铸造
-### 3. 市值做市自动化机器人
-Jup/Raydium/Pump 多平台做市机器人，批量建仓、刷交易量、拉持币地址、清仓换仓
-### 4. 资金&钱包批量工具
-批量创建钱包、批量转账SOL/代币、多对多转账、资金归集、SOL中转隐匿转账
-### 5. 流动性与锁仓工具
-一键建池、批量移除流动性、LP燃烧、代币/LP永久/限时锁仓
-### 6. 空投&防机器人风控
-跟卖机器人、自动/便捷冻结恶意账号、定向隐秘买入、批量空投分发
+## 合约清单
 
-完整功能明细：[GTokenTool功能总览.md](https://github.com/Gtokentool/GTokenTool/blob/main/README.md)
+| 文件 | 标准 | 说明 |
+|---|---|---|
+| `标准代币.sol` | ERC-20 | 无税标准代币，最简发币逻辑 |
+| `314.sol` | ERC-20 | 314 分层税务代币，自定义买卖税率与营销 / 分红资金分配 |
+| `营销回流模式.sol` | ERC-20 | 交易税自动回流营销钱包 / 流动性池 |
+| `持币分红.sol` | ERC-20 | 持币者按持仓占比分交易税 |
+| `LP分红.sol` | ERC-20 | 按 LP 持仓占比分交易税 |
+| `复利代币.sol` | ERC-20 | 持仓自动复利 |
+| `NFT.sol` | ERC-721 | NFT 铸造、发行、权限管理 |
+| `NFT分红.sol` | ERC-20 + ERC-721 | 持有指定 NFT 即可瓜分代币交易税 |
 
-## 🚀 两种使用方案
-### 方案1：纯技术开发者（本地编译部署）
-适合懂 Anchor / Solana 开发人员，可自由修改合约逻辑、自定义参数
+## 编译
 
-环境要求：Anchor 0.29+、Solana CLI、Rust
+- 语言：Solidity
+- 推荐编译器：**0.8.6**（合约 pragma 为 `^0.8.0` 与 `=0.8.6`）
+- 本仓库暂未附带自动化测试
+
+**方式 A：Remix（最快）**
+
+1. 打开 https://remix.ethereum.org
+2. 新建文件，粘贴合约源码
+3. 左侧 Compiler 选 `0.8.6`
+4. 点 Compile
+
+**方式 B：Hardhat**
+
 ```bash
-anchor build
-anchor deploy
+npm init -y
+npm i -D hardhat
+npx hardhat init
+# hardhat.config.js 中设置 solidity: "0.8.6"
+npx hardhat compile
 ```
 
-### 方案 2：普通项目方（推荐，零代码一键部署）
-无需写代码、不用配置开发环境，打开官网可视化面板，选择本仓库对应合约模板，填参数直接上链部署：
+**方式 C：solc**
 
-👉🏻直达Solana发币页面：https://sol.gtokentool.com/zh-CN/Token/createToken
+```bash
+npx solc@0.8.6 --bin --abi 标准代币.sol
+```
 
-👉🏻直达EVM多链发币页面：https://www.gtokentool.com/tokenfactory
+## 部署
 
-## 📢 官方社群与渠道
-- 官网入口：https://gtokentool.com
-- Telegram 官方交流群：https://t.me/gtokentool
-- Twitter (X) 实时更新工具新功能：https://x.com/GTokenTool
-- 完整图文操作文档：https://docs.gtokentool.com/
-- YouTube 视频实操教程：https://www.youtube.com/@GTokenTool
+- 常见目标链：BNB Chain（BEP-20，兼容 ERC-20）、Ethereum、Base、Arbitrum、Polygon、X Layer
+- 用 Remix + MetaMask，或 Hardhat 脚本部署
+- 部署后请在区块浏览器验证源码（Etherscan / BscScan / Basescan 等）
+- 平台创建的代币，可在 [代币管理](https://www.gtokentool.com/managetokens) 查看合约地址
 
-## ⚠️ 免责 & 风险提示
-- 本仓库合约源码仅作技术学习、开发参考，所有线上代币部署行为请自行做好合约审计；
-- GTokenTool 工具仅提供合约部署、链上交互服务，不构成任何投资、发币盈利建议；
-- 虚拟货币交易存在极大价格波动与政策风险，请遵守所在地区法律法规，谨慎操作；
-- 因私自修改合约、违规发币产生的一切资产损失、法律责任，均由使用者自行承担。
+## 平台入口（零代码）
+
+- BNB Chain / EVM 一键发币：https://www.gtokentool.com/tokenfactory
+- Solana 一键发币（平台工具，源码不在本仓库）：https://sol.gtokentool.com/
+
+## 平台支持范围
+
+平台工具覆盖 BNB Chain、Ethereum、Base、Arbitrum One、Polygon、X Layer 等 EVM 链，以及 Solana。**本仓库只提供 EVM 合约源码。**
+
+## 审计与风险
+
+- 未提供第三方审计报告；源码公开供审阅，部署前请自行审计
+- 合约用于技术学习与部署参考；因修改合约或违规发币产生的资产损失与法律责任由使用者承担
+- 本仓库内容不构成投资建议
+
+## 官方渠道
+
+- 官网：https://www.gtokentool.com/
+- 文档：https://docs.gtokentool.com/
+- Telegram 中文：https://t.me/gtokentool
+- Telegram 全球：https://t.me/GToken_EN
+- X：https://x.com/gtokentool
+- YouTube：https://www.youtube.com/@GTokenTool
+
+## License
+
+源码可见，供审阅与学习。未经 GTokenTool 书面授权，不得商用或再分发。
