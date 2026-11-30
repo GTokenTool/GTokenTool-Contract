@@ -2,7 +2,7 @@
 
 GTokenTool 发币工具使用的 EVM 代币合约模板，覆盖主流代币经济模型。全部为 Solidity 源码，可部署到 BNB Chain、Ethereum、Base 等 EVM 兼容链。
 
-> 本仓库**不包含 Solana 合约**。Solana 代币请用平台工具直接创建（见「平台入口」）。Solana 合约是 Rust 程序，与本仓库的 Solidity 源码不通用。
+> 本仓库**不包含非 EVM 链的合约**。Solana 是 Rust 程序、Sui 是 Move、Tron 和 TON 也各有自己的虚拟机与语言，都与这里的 Solidity 源码不通用；这些链请直接用平台工具创建（见「平台入口」）。
 
 ## 合约清单
 
@@ -57,10 +57,13 @@ npx solc@0.8.6 --bin --abi 标准代币.sol
 
 - BNB Chain / EVM 一键发币：https://www.gtokentool.com/tokenfactory
 - Solana 一键发币（平台工具，源码不在本仓库）：https://sol.gtokentool.com/
+- Sui：https://sui.gtokentool.com/
+- Tron：https://tron.gtokentool.com/
+- TON：https://ton.gtokentool.com/
 
 ## 平台支持范围
 
-平台工具覆盖 BNB Chain、Ethereum、Base、Arbitrum One、Polygon、X Layer 等 EVM 链，以及 Solana。**本仓库只提供 EVM 合约源码。**
+平台工具覆盖 13 条 EVM 链（BNB Chain、Ethereum、Base、Arbitrum One、Polygon、X Layer、opBNB、Core、Conflux eSpace、ApeChain、Morph、Robinhood Chain、ARC），以及 Solana、Sui、Tron、TON 四条非 EVM 链。**本仓库只提供 EVM 合约源码**，非 EVM 链的合约不在其中。
 
 ## 审计与风险
 
